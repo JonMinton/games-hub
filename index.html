@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games — Jon Minton</title>
+<meta name="description" content="Three small browser games, one escalating idea: a flat arena, a ring world, and a planet you delve into. Free to play, no installs, vanilla JavaScript.">
+<link rel="canonical" href="https://games.jonminton.net/">
+<meta property="og:title" content="Games — Jon Minton">
+<meta property="og:description" content="Boomer, Boomer World, and Boomer Cave: a flat arena, a ring world, and a planet you delve into.">
+<meta property="og:url" content="https://games.jonminton.net/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Pixelify+Sans&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-top: hsl(230, 25%, 12%);
+    --bg-bottom: hsl(260, 25%, 16%);
+    --card-bg: rgba(0, 0, 0, 0.35);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text: hsl(0, 0%, 90%);
+    --text-dim: hsl(0, 0%, 68%);
+    --accent: hsl(35, 90%, 60%);
+    --accent-soft: hsl(35, 60%, 45%);
+    --url-color: hsl(35, 55%, 72%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) fixed;
+    color: var(--text);
+    font-family: 'Open Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    display: flex;
+    justify-content: center;
+    padding: clamp(1.25rem, 4vh, 3.5rem) 1.1rem;
+  }
+  main { width: 100%; max-width: 42rem; }
+  h1 {
+    font-family: 'Pixelify Sans', 'Open Sans', sans-serif;
+    font-size: clamp(2rem, 7vw, 3rem);
+    letter-spacing: 0.02em;
+  }
+  .tagline {
+    color: var(--text-dim);
+    margin: 0.35rem 0 1.6rem;
+    font-size: clamp(0.9rem, 2.8vw, 1.05rem);
+    max-width: 36rem;
+  }
+  .games { list-style: none; display: grid; gap: 1rem; }
+  .card {
+    display: flex; gap: 1rem;
+    padding: 1.05rem 1.15rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--accent-soft);
+    border-radius: 0.5rem;
+    transition: transform 120ms ease, border-color 120ms ease;
+  }
+  .card:hover { transform: translateX(4px); border-left-color: var(--accent); }
+  .card svg { width: 2.4rem; height: 2.4rem; flex: none; color: var(--accent); margin-top: 0.2rem; }
+  .card h2 { font-size: 1.15rem; }
+  .card h2 a { color: var(--text); text-decoration: none; }
+  .card h2 a:hover, .card h2 a:focus-visible { color: var(--accent); }
+  .card .kind {
+    font-family: 'Pixelify Sans', sans-serif;
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .card p { color: var(--text-dim); font-size: 0.93rem; margin: 0.25rem 0 0.5rem; }
+  .links { font-size: 0.85rem; }
+  .links a {
+    color: var(--url-color);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .links .sep { color: var(--text-dim); padding: 0 0.4em; }
+  footer { margin-top: 2rem; font-size: 0.88rem; color: var(--text-dim); max-width: 36rem; }
+  footer a { color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fade { opacity: 0; animation: fadeIn 500ms ease forwards; }
+    .fade:nth-child(1) { animation-delay: 100ms; }
+    .fade:nth-child(2) { animation-delay: 250ms; }
+    .fade:nth-child(3) { animation-delay: 400ms; }
+    @keyframes fadeIn { to { opacity: 1; } }
+  }
+  @media (max-width: 30rem) {
+    .card { flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Boom! Boom! Boom!</h1>
+  <p class="tagline">Three small browser games, one escalating idea: a flat arena, a ring world, and a planet you delve into. All free to play in a desktop browser — no installs, no accounts, no build step.</p>
+  <ul class="games">
+    <li class="fade">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M6 18v-4h4v4"/><path d="M15 18v-7h4v7"/><circle cx="8" cy="8" r="1.6"/><path d="M9.4 9.4l3 3"/></svg>
+        <div>
+          <span class="kind">The flat arena</span>
+          <h2><a href="https://jonminton.github.io/boomer/">Boomer</a></h2>
+          <p>A real-time 1v1 arena shooter against an AI opponent, somewhere between <em>Worms</em> and a duelling sandbox. Pixel-destructible terrain, five weapons, parachuting supply crates, and self-damage as the balancing principle — the bigger the weapon, the more likely you are to eat your own blast. Dig through buildings, clamber up them, and aim for the head.</p>
+          <span class="links"><a href="https://jonminton.github.io/boomer/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/boomer">source</a></span>
+        </div>
+      </div>
+    </li>
+    <li class="fade">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M20.5 9a11 11 0 0 1-17 6" stroke-dasharray="2.5 2.5"/><circle cx="12" cy="4" r="1.3" fill="currentColor" stroke="none"/></svg>
+        <div>
+          <span class="kind">The ring world</span>
+          <h2><a href="https://jonminton.github.io/boomerworld/">Boomer World</a></h2>
+          <p>The same duel, curled into a circle: gravity points at the core, "down" is always beneath your feet, and a fully charged shot doesn't leave the map — it <em>orbits</em>. A sun leaves half the world in starlit darkness, and the AI fights smarter from the shadows. Optional low-orbit gravity, a jetpack, meteor storms, and a grapple hook that swings you around the planet.</p>
+          <span class="links"><a href="https://jonminton.github.io/boomerworld/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/boomerworld">source</a></span>
+        </div>
+      </div>
+    </li>
+    <li class="fade">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2 3-1 5 1 6s2 4-1 6c-2 1.4-2 4-1 6" stroke-dasharray="2 2.2"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
+        <div>
+          <span class="kind">The delve</span>
+          <h2><a href="https://jonminton.github.io/boomercave/">Boomer Cave</a></h2>
+          <p>The ring world, filled in: a solid planet honeycombed with cave networks, strata running from topsoil to basalt, and a molten core that seeps when wounded. Not a duel but an explore-retrieve-escape game — descend for three power crystals, then climb back out against the clock. Descending is free; <em>ascending</em> is the game.</p>
+          <span class="links"><a href="https://jonminton.github.io/boomercave/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/boomercave">source</a></span>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <footer>
+    All three were built conversationally with agentic AI — the story is in the blog post
+    <a href="https://blog.jonminton.net/posts/boom-boom-boom/">Boom! Boom! Boom!</a>.
+    More of my sites at <a href="https://jonminton.net/">jonminton.net</a>.
+  </footer>
+</main>
+</body>
+</html>
