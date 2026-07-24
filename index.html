@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games — Jon Minton</title>
-<meta name="description" content="Three small browser games, one escalating idea: a flat arena, a ring world, and a planet you delve into. Free to play, no installs, vanilla JavaScript.">
+<meta name="description" content="Four small browser games: the Boomer trilogy — a flat arena, a ring world, and a planet you delve into — plus UPGRADE, a wizard duel raced through the home-computer eras. Free to play, no installs.">
 <link rel="canonical" href="https://games.jonminton.net/">
 <meta property="og:title" content="Games — Jon Minton">
-<meta property="og:description" content="Boomer, Boomer World, and Boomer Cave: a flat arena, a ring world, and a planet you delve into.">
+<meta property="og:description" content="The Boomer trilogy (a flat arena, a ring world, a planet you delve into) and UPGRADE, a wizard duel raced through the home-computer eras.">
 <meta property="og:url" content="https://games.jonminton.net/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,13 @@
     font-size: clamp(0.9rem, 2.8vw, 1.05rem);
     max-width: 36rem;
   }
+  .series {
+    font-family: 'Pixelify Sans', 'Open Sans', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    letter-spacing: 0.03em;
+    margin: 1.8rem 0 0.15rem;
+  }
+  .seriesnote { color: var(--text-dim); font-size: 0.93rem; margin: 0 0 0.9rem; max-width: 36rem; }
   .games { list-style: none; display: grid; gap: 1rem; }
   .card {
     display: flex; gap: 1rem;
@@ -60,9 +67,9 @@
   }
   .card:hover { transform: translateX(4px); border-left-color: var(--accent); }
   .card svg { width: 2.4rem; height: 2.4rem; flex: none; color: var(--accent); margin-top: 0.2rem; }
-  .card h2 { font-size: 1.15rem; }
-  .card h2 a { color: var(--text); text-decoration: none; }
-  .card h2 a:hover, .card h2 a:focus-visible { color: var(--accent); }
+  .card h3 { font-size: 1.15rem; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover, .card h3 a:focus-visible { color: var(--accent); }
   .card .kind {
     font-family: 'Pixelify Sans', sans-serif;
     color: var(--accent);
@@ -93,15 +100,17 @@
 </head>
 <body>
 <main>
-  <h1>Boom! Boom! Boom!</h1>
-  <p class="tagline">Three small browser games, one escalating idea: a flat arena, a ring world, and a planet you delve into. All free to play in a desktop browser — no installs, no accounts, no build step.</p>
+  <h1>Games</h1>
+  <p class="tagline">Small browser games, all free to play in a desktop browser — no installs, no accounts, no build step.</p>
+  <h2 class="series">Boom! Boom! Boom!</h2>
+  <p class="seriesnote">A trilogy with one escalating idea: a flat arena, a ring world, and a planet you delve into.</p>
   <ul class="games">
     <li class="fade">
       <div class="card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M6 18v-4h4v4"/><path d="M15 18v-7h4v7"/><circle cx="8" cy="8" r="1.6"/><path d="M9.4 9.4l3 3"/></svg>
         <div>
           <span class="kind">The flat arena</span>
-          <h2><a href="https://jonminton.github.io/boomer/">Boomer</a></h2>
+          <h3><a href="https://jonminton.github.io/boomer/">Boomer</a></h3>
           <p>A real-time 1v1 arena shooter against an AI opponent, somewhere between <em>Worms</em> and a duelling sandbox. Pixel-destructible terrain, five weapons, parachuting supply crates, and self-damage as the balancing principle — the bigger the weapon, the more likely you are to eat your own blast. Dig through buildings, clamber up them, and aim for the head.</p>
           <span class="links"><a href="https://jonminton.github.io/boomer/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/boomer">source</a></span>
         </div>
@@ -112,7 +121,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M20.5 9a11 11 0 0 1-17 6" stroke-dasharray="2.5 2.5"/><circle cx="12" cy="4" r="1.3" fill="currentColor" stroke="none"/></svg>
         <div>
           <span class="kind">The ring world</span>
-          <h2><a href="https://jonminton.github.io/boomerworld/">Boomer World</a></h2>
+          <h3><a href="https://jonminton.github.io/boomerworld/">Boomer World</a></h3>
           <p>The same duel, curled into a circle: gravity points at the core, "down" is always beneath your feet, and a fully charged shot doesn't leave the map — it <em>orbits</em>. A sun leaves half the world in starlit darkness, and the AI fights smarter from the shadows. Optional low-orbit gravity, a jetpack, meteor storms, and a grapple hook that swings you around the planet.</p>
           <span class="links"><a href="https://jonminton.github.io/boomerworld/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/boomerworld">source</a></span>
         </div>
@@ -123,15 +132,29 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2 3-1 5 1 6s2 4-1 6c-2 1.4-2 4-1 6" stroke-dasharray="2 2.2"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
         <div>
           <span class="kind">The delve</span>
-          <h2><a href="https://jonminton.github.io/boomercave/">Boomer Cave</a></h2>
+          <h3><a href="https://jonminton.github.io/boomercave/">Boomer Cave</a></h3>
           <p>The ring world, filled in: a solid planet honeycombed with cave networks, strata running from topsoil to basalt, and a molten core that seeps when wounded. Not a duel but an explore-retrieve-escape game — descend for three power crystals, then climb back out against the clock. Descending is free; <em>ascending</em> is the game.</p>
           <span class="links"><a href="https://jonminton.github.io/boomercave/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/boomercave">source</a></span>
         </div>
       </div>
     </li>
   </ul>
+  <h2 class="series">Other games</h2>
+  <ul class="games">
+    <li class="fade">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M9 21h6M12 17v4"/><path d="M7 12l3-4 2.5 2.5L15 8"/><path d="M17.5 6.5v2M16.5 7.5h2" stroke-width="1.4"/></svg>
+        <div>
+          <span class="kind">The era race</span>
+          <h3><a href="https://jonminton.github.io/upgrade-game/">Upgrade</a></h3>
+          <p>A wizard duel where graphics are the score: you and a rival race from 1979 monochrome up through ZX Spectrum attribute clash, C64 sprites, and 16-bit sheen to full Amiga lushness. Gather shards, channel upgrades at the standing stones, and zap your rival back down the tech tree — the world renders at <em>your</em> tier, but every wizard renders at their own. First to look and sound like 1995 wins.</p>
+          <span class="links"><a href="https://jonminton.github.io/upgrade-game/">play</a><span class="sep">&middot;</span><a href="https://github.com/JonMinton/upgrade-game">source</a></span>
+        </div>
+      </div>
+    </li>
+  </ul>
   <footer>
-    All three were built conversationally with agentic AI — the story is in the blog post
+    All of these were built conversationally with agentic AI — the trilogy's story is in the blog post
     <a href="https://blog.jonminton.net/posts/boom-boom-boom/">Boom! Boom! Boom!</a>.
     More of my sites at <a href="https://jonminton.net/">jonminton.net</a>.
   </footer>
